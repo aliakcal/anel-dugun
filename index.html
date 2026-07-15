@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anel & Cansu Evleniyor - Düğün Davetiyesi</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas for falling petals/flowers -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Music Player -->
+    <div class="music-player" id="music-player">
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+        <button id="music-toggle-btn" class="music-btn" aria-label="Müziği Çal/Durdur">
+            <i class="fas fa-music"></i>
+            <span class="music-wave">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+    </div>
+
+    <!-- Entrance Screen / Welcome Animation -->
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-content">
+            <img src="floral_divider.png" alt="Çiçek Süsleme" class="floral-welcome-top">
+            <h2 class="welcome-subtitle">Düğün Davetiyemize Hoş Geldiniz</h2>
+            <h1 class="welcome-title">Anel & Cansu</h1>
+            <p class="welcome-date">12 Eylül 2026</p>
+            <button id="enter-btn" class="btn-primary animate-pulse">Davetiyeyi Aç</button>
+            <img src="floral_divider.png" alt="Çiçek Süsleme" class="floral-welcome-bottom">
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-content hidden" id="main-content">
+        <!-- Floating Floral Corners -->
+        <div class="floral-corner top-left"></div>
+        <div class="floral-corner top-right"></div>
+        <div class="floral-corner bottom-left"></div>
+        <div class="floral-corner bottom-right"></div>
+
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-inner">
+                <div class="hero-floral-frame"></div>
+                <div class="hero-text-container scroll-reveal">
+                    <p class="hero-tagline">Sonsuz Bir Aşk Serüvenine Başlarken</p>
+                    <h1 class="hero-couple-names">Anel & Cansu</h1>
+                    <p class="hero-invite-text">Hayatımızın en özel gününü bizimle paylaşmanızdan onur duyarız.</p>
+                    
+                    <!-- Countdown Timer -->
+                    <div class="countdown-container" data-date="2026-09-12T19:00:00">
+                        <div class="countdown-item">
+                            <span id="days" class="countdown-num">00</span>
+                            <span class="countdown-label">Gün</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="hours" class="countdown-num">00</span>
+                            <span class="countdown-label">Saat</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="minutes" class="countdown-num">00</span>
+                            <span class="countdown-label">Dakika</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="seconds" class="countdown-num">00</span>
+                            <span class="countdown-label">Saniye</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#story" class="scroll-down" aria-label="Aşağı Kaydır">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section id="story" class="section story-section">
+            <div class="section-header scroll-reveal">
+                <img src="floral_divider.png" alt="Çiçek Süsleme" class="floral-divider">
+                <h2>Aşk Hikayemiz</h2>
+                <p class="section-subtitle">Hikayemizin dönüm noktaları</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left scroll-reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-date">14 Şubat 2022</div>
+                        <h3>İlk Karşılaşma</h3>
+                        <p>Bakışların kesiştiği o ilk an, kalbimizde yeni bir heyecan başladı. Zaman durdu ve bizim hikayemiz o gün yazılmaya başlandı.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right scroll-reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-date">20 Ağustos 2024</div>
+                        <h3>Teklif & Evet!</h3>
+                        <p>Kumsalda, yıldızların altında bir ömür boyu el ele yürümek için verdiğimiz o söz... "Evet!" kelimesiyle dünyamız daha da renklendi.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left scroll-reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-date">10 Nisan 2025</div>
+                        <h3>Nişan Günü</h3>
+                        <p>Ailelerimiz ve sevdiklerimizle birlikte attığımız ilk resmi adım. Parmağımıza takılan yüzüklerle bağlılığımızı taçlandırdık.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details Section -->
+        <section id="details" class="section details-section">
+            <div class="section-header scroll-reveal">
+                <img src="floral_divider.png" alt="Çiçek Süsleme" class="floral-divider">
+                <h2>Düğün Bilgileri</h2>
+                <p class="section-subtitle">Sizi aramızda görmek için sabırsızlanıyoruz</p>
+            </div>
+
+            <div class="cards-container">
+                <!-- Card 1: Wedding -->
+                <div class="details-card scroll-reveal">
+                    <div class="card-icon"><i class="fas fa-church"></i></div>
+                    <h3>Nikah & Düğün</h3>
+                    <p class="card-date"><i class="far fa-calendar-alt"></i> 12 Eylül 2026, Cumartesi</p>
+                    <p class="card-time"><i class="far fa-clock"></i> 19:00 - 23:00</p>
+                    <p class="card-venue"><i class="fas fa-map-marker-alt"></i> Ihlamur Kasrı Düğün Salonu</p>
+                    <p class="card-address">Çankaya, Ankara</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn-secondary">Yol Tarifi Al <i class="fas fa-external-link-alt"></i></a>
+                </div>
+
+                <!-- Card 2: Henna -->
+                <div class="details-card scroll-reveal">
+                    <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Kına Gecesi</h3>
+                    <p class="card-date"><i class="far fa-calendar-alt"></i> 10 Eylül 2026, Perşembe</p>
+                    <p class="card-time"><i class="far fa-clock"></i> 19:30 - 22:30</p>
+                    <p class="card-venue"><i class="fas fa-map-marker-alt"></i> Lalezar Konağı</p>
+                    <p class="card-address">Gölbaşı, Ankara</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn-secondary">Yol Tarifi Al <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section gallery-section">
+            <div class="section-header scroll-reveal">
+                <img src="floral_divider.png" alt="Çiçek Süsleme" class="floral-divider">
+                <h2>Fotoğraflarımız</h2>
+                <p class="section-subtitle">Gülümsemelerimizden kareler</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" alt="Anel & Cansu Fotoğraf 1">
+                </div>
+                <div class="gallery-item scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=800" alt="Anel & Cansu Fotoğraf 2">
+                </div>
+                <div class="gallery-item scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800" alt="Anel & Cansu Fotoğraf 3">
+                </div>
+                <div class="gallery-item scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800" alt="Anel & Cansu Fotoğraf 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Section -->
+        <section id="rsvp" class="section rsvp-section">
+            <div class="section-header scroll-reveal">
+                <img src="floral_divider.png" alt="Çiçek Süsleme" class="floral-divider">
+                <h2>Lütfen Katılım Durumunuzu Belirtiniz</h2>
+                <p class="section-subtitle">Sizi planlamamıza dahil edebilmemiz için formu doldurmanızı rica ederiz.</p>
+            </div>
+
+            <div class="rsvp-form-container scroll-reveal">
+                <form id="rsvp-form">
+                    <div class="form-group">
+                        <label for="guest-name">Adınız Soyadınız</label>
+                        <input type="text" id="guest-name" required placeholder="Örn. Ahmet Yılmaz">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Katılım Durumu</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="attendance" value="yes" checked>
+                                <span class="radio-custom"></span>
+                                Katılıyorum
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="attendance" value="no">
+                                <span class="radio-custom"></span>
+                                Katılamıyorum
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="guests-count-group">
+                        <label for="guests-count">Kişi Sayısı</label>
+                        <select id="guests-count">
+                            <option value="1">1 Kişi</option>
+                            <option value="2">2 Kişi</option>
+                            <option value="3">3 Kişi</option>
+                            <option value="4">4 Kişi</option>
+                            <option value="5">5+ Kişi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guest-note">Çifte Mesajınız (İsteğe Bağlı)</label>
+                        <textarea id="guest-note" rows="4" placeholder="Tebrik mesajınız..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Gönder</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <img src="floral_divider.png" alt="Çiçek Süsleme" class="floral-footer">
+            <p class="footer-couple">Anel & Cansu</p>
+            <p class="footer-text">Katılımınız bizleri mutlu edecektir.</p>
+            <div class="copyright">&copy; 2026 Tüm Hakları Saklıdır.</div>
+        </footer>
+    </main>
+
+    <!-- Modal for RSVP Feedback -->
+    <div class="modal" id="rsvp-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-icon"><i class="fas fa-heart"></i></div>
+            <h2 id="modal-title">Teşekkür Ederiz!</h2>
+            <p id="modal-message">Cevabınız başarıyla iletildi.</p>
+            <button class="btn-primary" id="modal-close-btn">Kapat</button>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
